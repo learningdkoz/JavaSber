@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JavaSber · стенд</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand__mark">▍</span>
+    <span class="brand__name">javasber</span>
+    <span class="brand__div">/</span>
+    <span class="brand__sub">лабораторный стенд</span>
+    <span class="brand__div">/</span>
+    <span class="brand__sub">Козырин Дмитрий Алексеевич</span>
+  </div>
+  <div class="topbar__meta">
+    <span id="status-dot" class="dot" data-state="idle"></span>
+    <span id="status-text">готов</span>
+    <span class="topbar__sep">·</span>
+    <span id="task-count">…</span>
+    <span class="topbar__sep">·</span>
+    <span class="author">© Sber Magistracy</span>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero__num"><span data-counter="0">00</span></div>
+    <h1 class="hero__title">
+      Восемь<br/>лабораторных.<br/><span class="accent">Один</span> стенд.
+    </h1>
+    <p class="hero__lead">
+      Каждое задание запускается на сервере в один клик: <em>main()</em>
+      выполняется на бэкенде, stdin/stdout прокидываются в браузер.
+    </p>
+    <div class="hero__row">
+      <kbd>↓</kbd><span class="hero__hint">прокрутка к лабораторным</span>
+    </div>
+  </section>
+
+  <section id="labs" class="labs"></section>
+
+  <footer class="footer">
+    <div>build / spring boot 3 · java 17 · docker</div>
+    <div class="footer__r">A C M · I C P C · S B E R</div>
+  </footer>
+</main>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <div class="drawer__crumb"><span id="d-lab">—</span> <span class="drawer__sep">/</span> <span id="d-cat">—</span></div>
+    <button class="drawer__close" id="d-close" aria-label="закрыть">✕</button>
+  </div>
+  <h2 class="drawer__title" id="d-title">—</h2>
+  <p class="drawer__desc" id="d-desc"></p>
+  <div class="drawer__id">id: <code id="d-id">—</code></div>
+
+  <label class="drawer__lbl" for="d-stdin">stdin <span class="drawer__lbl-opt">(опционально)</span></label>
+  <div class="hint" id="d-hint" aria-live="polite">
+    <span class="hint__icon">i</span>
+    <span class="hint__text">—</span>
+  </div>
+  <textarea id="d-stdin" placeholder="введите данные построчно"></textarea>
+
+  <div class="drawer__actions">
+    <button id="d-run" class="btn btn--accent">
+      <span class="btn__label">запустить</span>
+      <span class="btn__caret">→</span>
+    </button>
+    <button id="d-clear" class="btn btn--ghost">очистить</button>
+  </div>
+
+  <div class="output" id="d-output">
+    <div class="output__bar">
+      <span class="output__lbl">output</span>
+      <span class="output__meta" id="d-meta">—</span>
+    </div>
+    <pre id="d-out" aria-live="polite"><span class="placeholder">нет вывода</span></pre>
+  </div>
+</aside>
+
+<div id="scrim" class="scrim" aria-hidden="true"></div>
+
+<aside id="report" class="report" aria-hidden="true">
+  <div class="report__head">
+    <div class="report__crumb">
+      <span id="r-lab">—</span>
+      <span class="drawer__sep">/</span>
+      <span>отчёт</span>
+    </div>
+    <button class="drawer__close" id="r-close" aria-label="закрыть">✕</button>
+  </div>
+  <div class="report__body markdown" id="r-body">
+    <div class="report__loading">загрузка…</div>
+  </div>
+</aside>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
